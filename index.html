@@ -1986,5 +1986,11 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.servietten-rahmen.live .serviette:hover::after{inset:-2px -9px -11px -9px;height:auto;z-index:-1}
+}
+</style>
 </body>
 </html>
