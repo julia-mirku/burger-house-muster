@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#8CC63F" id="themeFarbe">
 <script>(function(){var _f="gruen";try{_f=(/farbe=(senf|gruen)/.exec(location.search)||[])[1]||localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}if(_f==="senf")document.documentElement.setAttribute("data-farbe","senf");})();</script>
+<script>/* Entwurf: Variante 1 / 2 */(function(){if(/[?&]v=2(&|$)/.test(location.search))document.documentElement.setAttribute("data-v","2");})();</script>
 <title>Burger House, Wattwil</title>
 <meta name="description" content="Burger House, Poststrasse 15, 9630 Wattwil. Burger, Rösti-Burger und knusprige Pommes. Öffnungszeiten, Telefon 071 990 04 28, Route.">
 <meta property="og:title" content="Burger House, Wattwil">
@@ -776,6 +777,91 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
+<style id="v2-22-12">
+/* Umschalter 1 / 2 (nur Entwurf) */
+.v-wahl{position:fixed;right:14px;bottom:16px;z-index:25;display:flex;gap:4px;padding:4px;border:2px solid var(--grill);border-radius:999px;background:var(--weiss)}
+.v-wahl a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font:800 15px/1 Figtree,sans-serif;color:var(--grill);text-decoration:none}
+.v-wahl a.an{background:var(--grill);color:var(--weiss)}
+@media (hover:hover){.v-wahl a:not(.an):hover{background:var(--senf-blass)}}
+@media (max-width:640px){.v-wahl{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));transition:bottom .35s ease}body:has(.leiste.an) .v-wahl{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Variante 2: Pommes in die Sauce als grosse Szene, die Mitte auf einem Papier ===== */
+[data-v="2"]{--creme:#FBF1DC}
+[data-v="2"] .tal-weg{display:none!important}
+[data-v="2"] .tal-titel{margin-bottom:16px}
+/* erster Bildschirm füllt das Fenster, darunter schaut nichts hervor */
+[data-v="2"] .held{border-bottom:0;display:flex;align-items:center;min-height:calc(100vh - 64.5px);min-height:calc(100svh - 64.5px)}
+@media (max-width:640px){[data-v="2"] .held{min-height:calc(100vh - 58.5px);min-height:calc(100svh - 58.5px)}}
+[data-v="2"] .mitte{position:relative;background:var(--creme) url(papier_v2.webp) 0 0/420px 420px;padding-bottom:62px}
+[data-v="2"] .mitte>*{position:relative}
+[data-v="2"] .mitte .bau{background:none;border:0}
+
+[data-v="2"] .held::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
+
+/* Bewertungen: das Schwarz ist weg, die Zettel bleiben */
+[data-v="2"] .band{background:none;color:var(--grill)}
+[data-v="2"] .note .zahl,[data-v="2"] .note.live:hover .zahl{color:var(--grill);text-shadow:none}
+[data-v="2"] .note .st{color:#C4700F}
+[data-v="2"] .chips span{border-color:var(--grill);color:var(--grill)}
+[data-v="2"] .serviette{box-shadow:0 1px 0 rgba(33,26,20,.08),0 8px 18px rgba(90,60,20,.2)}
+@media (hover:hover){[data-v="2"] .servietten-rahmen.live .serviette:hover{box-shadow:0 1px 0 rgba(33,26,20,.08),0 14px 24px rgba(90,60,20,.26)}}
+[data-v="2"] .sv-punkte i{background:rgba(33,26,20,.25)}[data-v="2"] .sv-punkte i.an{background:var(--grill)}
+[data-v="2"] .band :focus-visible{outline-color:var(--grill)}
+
+/* Die Szene */
+html[data-v="2"] body .tunk{padding:100px 0 56px}
+[data-v="2"] .pommes{grid-template-columns:minmax(0,1fr) 620px;grid-template-areas:"kopf szene" "text szene";grid-template-rows:1fr 1.25fr;gap:0 28px}
+[data-v="2"] .pommes>.pm-kopf{grid-area:kopf;align-self:end;order:0}
+[data-v="2"] .pommes>.rv:not(.pm-kopf){grid-area:text;align-self:start;order:0}
+[data-v="2"] .dips-box{grid-area:szene;position:relative;isolation:isolate;width:620px;min-width:0;height:420px;pointer-events:none}
+[data-v="2"] .unterlage{position:absolute;left:0;top:0;width:100%;z-index:-2;overflow:visible}
+[data-v="2"] .unterlage .karo{fill:var(--senf);opacity:.3}
+[data-v="2"] .unterlage .blatt{fill:#FFFDF8}
+[data-v="2"] .unterlage .ecke,[data-v="2"] .unterlage .umriss{stroke:#211A14;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+[data-v="2"] .unterlage .umriss{fill:none}[data-v="2"] .unterlage .ecke{fill:#F6EFE2}
+[data-v="2"] .krumen{fill:#E3A034;stroke:#211A14;stroke-width:.7}
+[data-v="2"] .pommes .tuete{position:absolute;z-index:-1;width:41%;left:58%;top:14%;pointer-events:auto}
+[data-v="2"] .dip-feld,[data-v="2"] .dips{width:500px}
+[data-v="2"] .dip-feld{pointer-events:none}
+[data-v="2"] .dip-feld svg.dips{pointer-events:none}
+[data-v="2"] .pommes.fertig .fry{pointer-events:auto}
+[data-v="2"] .fry::after{content:"";position:absolute;inset:-8px}
+[data-v="2"] .dips [stroke="#211A14"][stroke-width="3"]{vector-effect:non-scaling-stroke;stroke-width:3.2px}
+[data-v="2"] .dips-box .dip-tipp{position:absolute;z-index:5;left:30%;top:9%;width:150px;min-width:0;margin:0;font-size:15px;line-height:1.25;color:var(--ketchup-dunkel);white-space:normal}
+@media (max-width:1120px) and (min-width:861px){[data-v="2"] .pommes{grid-template-columns:minmax(0,1fr) 465px;gap:0 28px}[data-v="2"] .dips-box{width:465px;height:315px}[data-v="2"] .dip-feld,[data-v="2"] .dips{width:375px}[data-v="2"] .dips-box .dip-tipp{width:112px;font-size:13px}}
+@media (max-width:860px){
+html[data-v="2"] body .tunk{padding:70px 0 24px}
+[data-v="2"] .pommes{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "szene" "text";grid-template-rows:none;gap:14px;justify-content:stretch}
+[data-v="2"] .pommes h2{margin:0}
+[data-v="2"] .dips-box{--w:min(100vw - 24px,560px);width:var(--w);height:calc(var(--w)*.8);justify-self:center;margin:0 -8px}
+[data-v="2"] .dip-feld,[data-v="2"] .dips{width:calc(var(--w)*.93)}
+[data-v="2"] .dip-feld{position:absolute;left:0;bottom:0}
+[data-v="2"] .unterlage{top:auto;bottom:0;width:100%}
+[data-v="2"] .pommes .tuete{width:47%;left:52%;top:0}
+[data-v="2"] .dips-box .dip-tipp{display:block;left:31%;top:6%;width:104px;font-size:13.5px}
+[data-v="2"] .dips-box .dip-tipp svg{display:inline-block;width:26px;height:20px;vertical-align:-10px;margin-left:4px}
+[data-v="2"] .unterlage{transform:scaleY(1.24);transform-origin:50% 100%}
+}
+/*KANTE*/
+[data-v="2"]{--lippe:#6E9F2C;--salat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='44' viewBox='0 0 840 44'%3E%3Cpath d='M-8 0L-8 22.6 -4 24.7 0 26.9 4 29.1 8 31.2 12 33.0 16 34.4 20 35.4 24 35.8 28 35.9 32 35.5 36 34.8 40 33.7 44 32.5 48 31.2 52 29.9 56 28.6 60 27.3 64 26.0 68 24.8 72 23.7 76 22.6 80 21.5 84 20.5 88 19.7 92 19.0 96 18.5 100 18.3 104 18.5 108 19.0 112 19.9 116 21.2 120 22.7 124 24.4 128 26.2 132 28.0 136 29.5 140 30.8 144 31.8 148 32.3 152 32.3 156 31.9 160 31.2 164 30.1 168 28.9 172 27.5 176 26.0 180 24.6 184 23.3 188 22.0 192 20.8 196 19.7 200 18.6 204 17.5 208 16.5 212 15.5 216 14.5 220 13.7 224 13.0 228 12.5 232 12.3 236 12.5 240 13.0 244 13.9 248 15.1 252 16.7 256 18.4 260 20.3 264 22.1 268 23.8 272 25.3 276 26.6 280 27.6 284 28.2 288 28.6 292 28.7 296 28.7 300 28.6 304 28.4 308 28.1 312 27.9 316 27.6 320 27.3 324 27.0 328 26.5 332 25.9 336 25.0 340 24.0 344 22.9 348 21.6 352 20.3 356 19.0 360 17.9 364 17.0 368 16.3 372 16.1 376 16.1 380 16.6 384 17.3 388 18.3 392 19.4 396 20.6 400 21.8 404 23.0 408 24.1 412 25.1 416 26.1 420 26.9 424 27.8 428 28.7 432 29.7 436 30.7 440 31.8 444 32.9 448 34.0 452 35.0 456 35.8 460 36.3 464 36.5 468 36.4 472 35.9 476 35.0 480 33.8 484 32.4 488 30.8 492 29.2 496 27.6 500 26.1 504 24.8 508 23.6 512 22.6 516 21.8 520 21.1 524 20.5 528 19.9 532 19.3 536 18.7 540 18.1 544 17.6 548 17.3 552 17.1 556 17.2 560 17.5 564 18.2 568 19.1 572 20.4 576 21.8 580 23.4 584 25.0 588 26.6 592 27.9 596 29.0 600 29.7 604 30.1 608 30.1 612 29.8 616 29.3 620 28.5 624 27.6 628 26.6 632 25.6 636 24.6 640 23.6 644 22.6 648 21.5 652 20.5 656 19.3 660 18.1 664 16.8 668 15.6 672 14.4 676 13.3 680 12.5 684 12.0 688 11.9 692 12.2 696 13.0 700 14.2 704 15.8 708 17.7 712 19.8 716 21.9 720 24.0 724 25.8 728 27.4 732 28.7 736 29.6 740 30.1 744 30.3 748 30.2 752 29.8 756 29.3 760 28.7 764 27.9 768 27.1 772 26.3 776 25.4 780 24.4 784 23.4 788 22.3 792 21.2 796 20.1 800 19.1 804 18.3 808 17.7 812 17.5 816 17.7 820 18.3 824 19.3 828 20.8 832 22.6 836 24.7 840 26.9 844 29.1 848 31.2L848 0Z'/%3E%3C/svg%3E");--salat-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='44' viewBox='0 0 840 44'%3E%3Cpath d='M-8 22.6 -4 24.7 0 26.9 4 29.1 8 31.2 12 33.0 16 34.4 20 35.4 24 35.8 28 35.9 32 35.5 36 34.8 40 33.7 44 32.5 48 31.2 52 29.9 56 28.6 60 27.3 64 26.0 68 24.8 72 23.7 76 22.6 80 21.5 84 20.5 88 19.7 92 19.0 96 18.5 100 18.3 104 18.5 108 19.0 112 19.9 116 21.2 120 22.7 124 24.4 128 26.2 132 28.0 136 29.5 140 30.8 144 31.8 148 32.3 152 32.3 156 31.9 160 31.2 164 30.1 168 28.9 172 27.5 176 26.0 180 24.6 184 23.3 188 22.0 192 20.8 196 19.7 200 18.6 204 17.5 208 16.5 212 15.5 216 14.5 220 13.7 224 13.0 228 12.5 232 12.3 236 12.5 240 13.0 244 13.9 248 15.1 252 16.7 256 18.4 260 20.3 264 22.1 268 23.8 272 25.3 276 26.6 280 27.6 284 28.2 288 28.6 292 28.7 296 28.7 300 28.6 304 28.4 308 28.1 312 27.9 316 27.6 320 27.3 324 27.0 328 26.5 332 25.9 336 25.0 340 24.0 344 22.9 348 21.6 352 20.3 356 19.0 360 17.9 364 17.0 368 16.3 372 16.1 376 16.1 380 16.6 384 17.3 388 18.3 392 19.4 396 20.6 400 21.8 404 23.0 408 24.1 412 25.1 416 26.1 420 26.9 424 27.8 428 28.7 432 29.7 436 30.7 440 31.8 444 32.9 448 34.0 452 35.0 456 35.8 460 36.3 464 36.5 468 36.4 472 35.9 476 35.0 480 33.8 484 32.4 488 30.8 492 29.2 496 27.6 500 26.1 504 24.8 508 23.6 512 22.6 516 21.8 520 21.1 524 20.5 528 19.9 532 19.3 536 18.7 540 18.1 544 17.6 548 17.3 552 17.1 556 17.2 560 17.5 564 18.2 568 19.1 572 20.4 576 21.8 580 23.4 584 25.0 588 26.6 592 27.9 596 29.0 600 29.7 604 30.1 608 30.1 612 29.8 616 29.3 620 28.5 624 27.6 628 26.6 632 25.6 636 24.6 640 23.6 644 22.6 648 21.5 652 20.5 656 19.3 660 18.1 664 16.8 668 15.6 672 14.4 676 13.3 680 12.5 684 12.0 688 11.9 692 12.2 696 13.0 700 14.2 704 15.8 708 17.7 712 19.8 716 21.9 720 24.0 724 25.8 728 27.4 732 28.7 736 29.6 740 30.1 744 30.3 748 30.2 752 29.8 756 29.3 760 28.7 764 27.9 768 27.1 772 26.3 776 25.4 780 24.4 784 23.4 788 22.3 792 21.2 796 20.1 800 19.1 804 18.3 808 17.7 812 17.5 816 17.7 820 18.3 824 19.3 828 20.8 832 22.6 836 24.7 840 26.9 844 29.1 848 31.2' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E");--papk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='40' viewBox='0 0 960 40'%3E%3Cpath d='M-8 0L-8 28.8 -4 29.3 0 29.8 4 30.3 8 30.5 12 30.4 16 30.0 20 29.5 24 29.1 28 28.8 32 28.9 36 29.1 40 29.4 44 29.5 48 29.5 52 29.3 56 29.0 60 28.9 64 29.0 68 29.2 72 29.6 76 29.8 80 29.8 84 29.4 88 28.8 92 28.1 96 27.5 100 27.1 104 26.9 108 26.9 112 26.9 116 26.7 120 26.4 124 26.0 128 25.8 132 25.7 136 26.0 140 26.6 144 27.3 148 28.0 152 28.4 156 28.6 160 28.7 164 28.6 168 28.6 172 28.7 176 29.0 180 29.2 184 29.3 188 29.1 192 28.6 196 27.9 200 27.3 204 26.9 208 26.7 212 26.8 216 26.9 220 27.1 224 27.0 228 26.7 232 26.3 236 26.0 240 25.8 244 25.7 248 25.8 252 25.9 256 25.7 260 25.3 264 24.5 268 23.6 272 22.7 276 22.0 280 21.6 284 21.3 288 21.2 292 21.0 296 20.7 300 20.3 304 19.9 308 19.7 312 19.8 316 20.3 320 21.0 324 21.7 328 22.3 332 22.6 336 22.8 340 22.8 344 22.8 348 23.0 352 23.4 356 23.8 360 24.2 364 24.4 368 24.3 372 24.1 376 23.8 380 23.7 384 23.8 388 24.2 392 24.9 396 25.5 400 26.0 404 26.3 408 26.3 412 26.4 416 26.5 420 26.7 424 27.1 428 27.5 432 27.8 436 27.7 440 27.3 444 26.7 448 26.0 452 25.5 456 25.1 460 25.0 464 25.1 468 25.1 472 25.1 476 24.9 480 24.7 484 24.5 488 24.6 492 25.0 496 25.7 500 26.5 504 27.1 508 27.6 512 27.8 516 27.8 520 27.7 524 27.8 528 28.0 532 28.4 536 28.8 540 29.0 544 29.1 548 28.9 552 28.7 556 28.5 560 28.6 564 29.0 568 29.6 572 30.3 576 30.9 580 31.2 584 31.3 588 31.3 592 31.3 596 31.3 600 31.5 604 31.7 608 31.8 612 31.7 616 31.2 620 30.5 624 29.5 628 28.6 632 27.9 636 27.5 640 27.2 644 27.0 648 26.7 652 26.3 656 25.7 660 25.2 664 24.8 668 24.7 672 24.9 676 25.2 680 25.5 684 25.6 688 25.4 692 25.0 696 24.5 700 24.1 704 23.8 708 23.7 712 23.8 716 23.9 720 23.8 724 23.5 728 23.1 732 22.7 736 22.6 740 22.8 744 23.3 748 23.9 752 24.6 756 25.1 760 25.3 764 25.4 768 25.3 772 25.4 776 25.5 780 25.8 784 26.1 788 26.2 792 26.0 796 25.4 800 24.7 804 23.9 808 23.3 812 23.0 816 22.9 820 22.9 824 22.9 828 22.8 832 22.5 836 22.2 840 21.9 844 21.9 848 22.1 852 22.5 856 23.0 860 23.3 864 23.4 868 23.1 872 22.8 876 22.4 880 22.2 884 22.2 888 22.4 892 22.6 896 22.8 900 22.9 904 22.8 908 22.7 912 22.8 916 23.2 920 23.9 924 24.8 928 25.8 932 26.7 936 27.4 940 27.8 944 28.1 948 28.4 952 28.8 956 29.3 960 29.8 964 30.3 968 30.5L968 0Z'/%3E%3C/svg%3E");--papk-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='40' viewBox='0 0 960 40'%3E%3Cpath d='M-8 28.8 -4 29.3 0 29.8 4 30.3 8 30.5 12 30.4 16 30.0 20 29.5 24 29.1 28 28.8 32 28.9 36 29.1 40 29.4 44 29.5 48 29.5 52 29.3 56 29.0 60 28.9 64 29.0 68 29.2 72 29.6 76 29.8 80 29.8 84 29.4 88 28.8 92 28.1 96 27.5 100 27.1 104 26.9 108 26.9 112 26.9 116 26.7 120 26.4 124 26.0 128 25.8 132 25.7 136 26.0 140 26.6 144 27.3 148 28.0 152 28.4 156 28.6 160 28.7 164 28.6 168 28.6 172 28.7 176 29.0 180 29.2 184 29.3 188 29.1 192 28.6 196 27.9 200 27.3 204 26.9 208 26.7 212 26.8 216 26.9 220 27.1 224 27.0 228 26.7 232 26.3 236 26.0 240 25.8 244 25.7 248 25.8 252 25.9 256 25.7 260 25.3 264 24.5 268 23.6 272 22.7 276 22.0 280 21.6 284 21.3 288 21.2 292 21.0 296 20.7 300 20.3 304 19.9 308 19.7 312 19.8 316 20.3 320 21.0 324 21.7 328 22.3 332 22.6 336 22.8 340 22.8 344 22.8 348 23.0 352 23.4 356 23.8 360 24.2 364 24.4 368 24.3 372 24.1 376 23.8 380 23.7 384 23.8 388 24.2 392 24.9 396 25.5 400 26.0 404 26.3 408 26.3 412 26.4 416 26.5 420 26.7 424 27.1 428 27.5 432 27.8 436 27.7 440 27.3 444 26.7 448 26.0 452 25.5 456 25.1 460 25.0 464 25.1 468 25.1 472 25.1 476 24.9 480 24.7 484 24.5 488 24.6 492 25.0 496 25.7 500 26.5 504 27.1 508 27.6 512 27.8 516 27.8 520 27.7 524 27.8 528 28.0 532 28.4 536 28.8 540 29.0 544 29.1 548 28.9 552 28.7 556 28.5 560 28.6 564 29.0 568 29.6 572 30.3 576 30.9 580 31.2 584 31.3 588 31.3 592 31.3 596 31.3 600 31.5 604 31.7 608 31.8 612 31.7 616 31.2 620 30.5 624 29.5 628 28.6 632 27.9 636 27.5 640 27.2 644 27.0 648 26.7 652 26.3 656 25.7 660 25.2 664 24.8 668 24.7 672 24.9 676 25.2 680 25.5 684 25.6 688 25.4 692 25.0 696 24.5 700 24.1 704 23.8 708 23.7 712 23.8 716 23.9 720 23.8 724 23.5 728 23.1 732 22.7 736 22.6 740 22.8 744 23.3 748 23.9 752 24.6 756 25.1 760 25.3 764 25.4 768 25.3 772 25.4 776 25.5 780 25.8 784 26.1 788 26.2 792 26.0 796 25.4 800 24.7 804 23.9 808 23.3 812 23.0 816 22.9 820 22.9 824 22.9 828 22.8 832 22.5 836 22.2 840 21.9 844 21.9 848 22.1 852 22.5 856 23.0 860 23.3 864 23.4 868 23.1 872 22.8 876 22.4 880 22.2 884 22.2 888 22.4 892 22.6 896 22.8 900 22.9 904 22.8 908 22.7 912 22.8 916 23.2 920 23.9 924 24.8 928 25.8 932 26.7 936 27.4 940 27.8 944 28.1 948 28.4 952 28.8 956 29.3 960 29.8 964 30.3 968 30.5' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E")}
+[data-v="2"][data-farbe="senf"]{--lippe:#CF8F16}
+[data-v="2"] .mitte::before,[data-v="2"] .mitte::after{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;pointer-events:none;background:var(--senf);-webkit-mask:var(--salat) 0 0/840px 44px repeat-x;mask:var(--salat) 0 0/840px 44px repeat-x}
+[data-v="2"] .mitte::after{background:var(--lippe);-webkit-mask-image:var(--salat-l);mask-image:var(--salat-l)}
+[data-v="2"] .tal{border-top:0;isolation:isolate}
+[data-v="2"] .tal-svg{overflow:visible;clip-path:inset(-36px 0 0 0)}
+[data-v="2"] .kante{position:absolute;left:0;right:0;top:-40px;height:40px;pointer-events:none}
+[data-v="2"] .kante-himmel{z-index:-1;height:42px;background:#4FB0E8;transition:background-color 1.8s ease}
+[data-v="2"] .tal[data-zeit="morgen"] .kante-himmel{background:#8EC8EE}
+[data-v="2"] .tal[data-zeit="abend"] .kante-himmel{background:#5E5A9A}
+[data-v="2"] .tal[data-zeit="nacht"] .kante-himmel{background:#0E1530}
+[data-v="2"] .kante-papier{background:var(--creme) url(papier_v2.webp) 0 0/420px 420px;-webkit-mask:var(--papk) 0 0/960px 40px repeat-x;mask:var(--papk) 0 0/960px 40px repeat-x}
+[data-v="2"] .kante-rand{background:#D9C39A;-webkit-mask:var(--papk-l) 0 0/960px 40px repeat-x;mask:var(--papk-l) 0 0/960px 40px repeat-x}
+@media (max-width:640px){[data-v="2"] .mitte::before,[data-v="2"] .mitte::after{height:32px;-webkit-mask-size:611px 32px;mask-size:611px 32px}}
+@media (min-width:861px){[data-v="2"] .held{padding-bottom:clamp(0px,calc(100vh - 680px),70px)}}
+@media (max-width:860px){[data-v="2"] .pommes>.pm-kopf{position:relative;z-index:2;pointer-events:none;margin-bottom:28px}}
+/*ENDE*/
+</style>
+<style id="v-wahl-oben-22-12">@media (max-width:640px){.v-wahl,body:has(.leiste.an) .v-wahl{top:66px;bottom:auto;left:10px;right:auto;transition:none}}</style>
 </head>
 <body>
 
@@ -1046,7 +1132,6 @@ html body .abschnitt{padding:44px 0}
       <div class="tal-karte rv">
         <div class="kicker">So finden Sie uns</div>
         <h2 class="tal-titel" id="talTitel">Poststrasse 15</h2>
-        <p class="tal-weg">480 m vom Bahnhof · 6 Min. zu Fuss</p>
         <div class="tal-knoepfe">
           <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Route planen</a>
           <a class="btn btn-call" href="tel:+41719900428"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>071 990 04 28</a>
@@ -1114,6 +1199,35 @@ html body .abschnitt{padding:44px 0}
   <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener" tabindex="-1">Route</a>
 </div>
 
+<div class="v-wahl" role="group" aria-label="Variante des Entwurfs"><a data-v="1" href="?v=1" aria-label="Variante 1">1</a><a data-v="2" href="?v=2" aria-label="Variante 2">2</a></div>
+<template id="unterlageV2"><svg class="unterlage" viewBox="0 0 310 210" aria-hidden="true">
+  <defs><pattern id="karoV2" width="18" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><rect width="9" height="4.5" class="karo"/><rect x="9" y="4.5" width="9" height="4.5" class="karo"/></pattern></defs>
+  <path d="M14 206L300 209Q306 209 305 205L280 139Q279 136 275 136L45 133Q41 133 39 137L9 201Q7 206 14 206Z" fill="#211A14" opacity=".13" transform="translate(3 4)"/>
+  <path id="blattV2" d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" class="blatt"/>
+  <path d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" fill="url(#karoV2)"/>
+  <path d="M286 206L288 195Q289 192 292 192L305 193Z" class="blatt ecke"/>
+  <path d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" class="umriss"/>
+  <g class="krumen"><path d="M139 186l2.4-1 1 2-2.2 1zM30 168l2-1.4 1.4 1.8-2 1.2zM250 197l2.6-.6.4 2-2.6.4zM128 199l1.8-1 1 1.6-1.8.8z"/></g>
+</svg></template>
+<script>
+/* Entwurf: Umschalter 1 / 2. Variante 2 ordnet die Seite um, bevor der übrige Code startet */
+(function(){
+  var zwei=document.documentElement.getAttribute("data-v")==="2",$=function(q){return document.querySelector(q);};
+  [].forEach.call(document.querySelectorAll(".v-wahl a"),function(a){if((a.dataset.v==="2")===zwei){a.className="an";a.setAttribute("aria-current","true");}});
+  if(!zwei)return;
+  var pm=$("#pommes"),sek=pm.parentNode,band=$("#bewertungen"),tal=$("#tal"),mitte=document.createElement("div");
+  mitte.className="mitte";band.parentNode.insertBefore(mitte,band);sek.classList.add("tunk");
+  [sek,band,$("#karte"),$("#bauen")].forEach(function(e){mitte.appendChild(e);});
+  tal.insertAdjacentHTML("beforeend",'<i class="kante kante-himmel" aria-hidden="true"></i><i class="kante kante-papier" aria-hidden="true"></i><i class="kante kante-rand" aria-hidden="true"></i>');
+  /* Szene: Tüte und Unterlage hinter die Saucen */
+  var box=pm.querySelector(".dips-box"),kopf=document.createElement("div");
+  kopf.className="rv pm-kopf";kopf.appendChild($("#pommesTitel"));pm.insertBefore(kopf,pm.firstChild);
+  box.insertBefore(pm.querySelector(".tuete"),box.firstChild);
+  box.insertAdjacentHTML("afterbegin",$("#unterlageV2").innerHTML);
+  $("#bauTitel").innerHTML="Ihr&nbsp;Burger, Ihre&nbsp;Zutaten";
+  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. Ihr Burger kommt danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
+})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -2032,5 +2146,21 @@ var a=M.map(function(m){return m.getBoundingClientRect().height;});h.classList.r
 M.forEach(function(m,i){m.style.height=Math.ceil(a[i])+"px";});void h.offsetHeight;h.classList.remove("mini-still");}
 mess();addEventListener("load",mess);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(mess,120);});})();</script>
 <script>/* 22.12 Impressum/Datenschutz: zu mit Knopf, Esc oder Klick daneben */(function(){var D=document;[].forEach.call(D.querySelectorAll('.fuss [data-auf]'),function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');});});[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open');}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)zu();});d.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();zu();}});});})();</script>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
