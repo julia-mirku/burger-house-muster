@@ -2006,5 +2006,12 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .servietten-rahmen.live .serviette:hover::after{inset:-2px -9px -11px -9px;height:auto;z-index:-1}
 }
 </style>
+<style id="korb-quer">/* 22.12: Telefon quer, die Abholliste bekommt Platz: Kopf flacher, zwei Knoepfe nebeneinander */
+@media (orientation:landscape) and (max-height:500px){
+html body .korb .korb-kopf{padding:8px 16px 12px}html body .korb .korb-kopf h2{font-size:22px}
+html body .korb .korb-inhalt{padding:20px 20px 10px}
+html body .korb .korb-fuss{grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+html body .korb .korb-fuss .btn{min-height:48px;padding-left:8px;padding-right:8px;font-size:14.5px}
+}</style>
 </body>
 </html>
