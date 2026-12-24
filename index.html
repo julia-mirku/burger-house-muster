@@ -65,7 +65,7 @@ h2{font-size:clamp(34px,6vw,60px)}
   .note.live:hover .zahl{color:var(--senf-hell);text-shadow:0 0 18px rgba(var(--senf-hell-rgb),.35)}
   .lob blockquote.live:hover{border-color:rgba(var(--senf-rgb),.6);background:rgba(var(--senf-rgb),.05)}
 }
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--grill)}
+.btn:active:where(html:not(.jr-finger) *){transform:translateY(4px);box-shadow:0 1px 0 var(--grill)}
 
 /* ---------- Kopf ---------- */
 .kopf{background:var(--senf);border-bottom:2.5px solid var(--grill)}
@@ -193,7 +193,7 @@ h2{font-size:clamp(34px,6vw,60px)}
 .zutat{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;border:2px solid var(--grill);border-radius:999px;background:var(--weiss);font:700 16px/1 Figtree,sans-serif;color:var(--grill);cursor:pointer;transition:transform .15s ease,background-color .15s ease}
 .zutat i{width:22px;height:22px;border-radius:50%;border:2px solid var(--grill);flex:none}
 @media (hover:hover){.zutat:hover:not(:disabled){background:var(--senf-hell);transform:translateY(-2px)}}
-.zutat:active:not(:disabled){transform:translateY(2px)}
+.zutat:active:not(:disabled):where(html:not(.jr-finger) *){transform:translateY(2px)}
 .zutat:disabled{opacity:.45;cursor:not-allowed}
 .zutat.drin{background:var(--senf);box-shadow:inset 0 0 0 1px var(--grill)}
 .zutat.drin::after{content:"×";font-weight:800;font-size:18px;margin-left:2px;line-height:1}
@@ -308,11 +308,11 @@ h2.mit-umlaut{padding-top:.36em}
 .g-text{padding-right:36px}
 .gericht .plus{position:absolute;right:14px;bottom:14px;margin:0}
 @media (hover:hover){.plus:hover{background:var(--senf-hell);box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.45);transform:scale(1.06)}}
-.plus:active{transform:scale(.92)}
+.plus:active:where(html:not(.jr-finger) *){transform:scale(.92)}
 .dazu{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .dazu-btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--grill);background:var(--weiss);font:800 15.5px/1 Figtree,sans-serif;color:var(--grill);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,transform .15s ease}
 @media (hover:hover){.dazu-btn:hover{background:var(--senf-blass);box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.4)}}
-.dazu-btn:active{transform:translateY(2px)}
+.dazu-btn:active:where(html:not(.jr-finger) *){transform:translateY(2px)}
 .tuete-knopf{position:fixed;right:18px;top:76px;z-index:30;width:64px;height:64px;border-radius:50%;border:2.5px solid var(--grill);background:var(--senf);color:var(--grill);box-shadow:0 5px 0 var(--grill);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 .tuete-knopf svg{width:30px;height:30px}
 .tuete-knopf .zahl{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ketchup);color:#fff;border:2px solid var(--grill);font:800 14px/22px Figtree,sans-serif;text-align:center}
@@ -780,6 +780,33 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
+<style id="tal-luft-24-12">/* 24.12 Jack: am Telefon (bis 640 breit) lagen die Tageszeit-Knoepfe direkt auf der gruenen Fusszeile, weil «.wrap{padding:0 16px}» der Leiste den Abstand unten nahm. Wieder 16 wie am Computer */
+@media (max-width:640px){html body .tal-leiste{padding-bottom:16px}}
+</style>
+<style id="punkt-24-12">/* 24.12 Jack: der Farbpunkt wuchs beim Beruehren um 2,6 px. Mit dem Finger antwortet er jetzt mit einem hellen Ring innen, die Groesse bleibt. Mit der Maus wie bisher */
+html.jr-finger body .fw-punkt.jr-beruehrt:not(.an){transform:none;box-shadow:inset 0 0 0 3px rgba(255,253,248,.92)}
+</style>
+<style id="satz-24-12">/* 24.12, Regel vom 05.12: am Telefon beginnt ein neuer Satz nicht mit ein, zwei Woertern am Zeilenende. Gaestestimmen (.sz): jeder Satz ist ein Stueck; passt er ganz in den Rest der Zeile, bleibt er dort, sonst beginnt er eine neue Zeile. Absaetze (.sa): die ersten drei Woerter eines Satzes bleiben zusammen. Ab 481 breit unveraendert */
+@media (max-width:480px){.sz{display:inline-block;max-width:100%}.sa{white-space:nowrap}}
+</style>
+<style id="fuss-tablet-24-12">/* 24.12: zwischen 761 und 1099 breit (Tablet hochkant, kleines Fenster) passte die Fusszeile nicht in eine Zeile: Impressum und Datenschutz lagen ausserhalb des Bildschirms. Dort jetzt der Aufbau vom Telefon */
+@media (min-width:761px) and (max-width:1099px){
+.fuss{font-size:14px}
+.fuss .wrap{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:6px 24px}
+.fuss .wrap>div{white-space:normal}
+.fuss small{font-size:13px}
+.jr-fuss small{display:inline;margin:0}
+.jr-fuss small::before{content:"\A";white-space:pre}
+.fuss .recht{font-size:13px}
+.fuss .recht button{padding:10px 2px;margin:-10px 0 -10px 10px}
+}
+</style>
+<style id="tal-wahl-24-12">/* 24.12: am Telefon stand «Jetzt» allein in einer zweiten Reihe. Bis 400 breit etwas schmalere Knoepfe, alle fuenf in einer Reihe */
+@media (max-width:400px){.tal-wahl{gap:5px}.tal-wahl .tal-btn{padding:0 9px}}
+</style>
+<style id="tal-wahl-schmal-24-12">/* 24.12: bis 374 breit (z. B. 360) noch etwas schmaler, damit auch dort alle fuenf in einer Reihe stehen */
+@media (max-width:374px){.tal-wahl{gap:4px}.tal-wahl .tal-btn{padding:0 7px}}
+</style>
 <style id="v2-22-12">
 /* Umschalter 1 / 2 (nur Entwurf) */
 .v-wahl{display:flex;flex:none;gap:2px;margin-left:18px;padding:3px;border:2px solid var(--grill);border-radius:999px;background:var(--weiss)}
@@ -973,7 +1000,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     <div class="lob">
 <!-- IDEE 4: Gästestimmen als Servietten (echte Zitate, wörtlich: Google Maps / Restaurant Guru, 21.11.2026) — zum Entfernen diesen Block löschen -->
       <div class="servietten-rahmen rv">
-        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote>«Wow, die Burger sind sehr gut! Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote>«Unschlagbares Preisleistungsverhältnis. Sehr nette Männer! Vielen Dank fürs leckere Essen <span class=zus>und die&nbsp;Freundlichkeit»</span></blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en" data-de="«Das sind ECHTE Burger, kein Fast-Food-Kram. Absolut köstlich. … Die Preise sind auch sehr fair! Sehr zu&nbsp;empfehlen!»">«These are REAL burgers, none of that fast food stuff. Absolutely delicious. … Prices are very reasonable as well! Highly&nbsp;recommend!»</blockquote><figcaption>Liza Leone · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en" data-de="«Einfach unglaublich, der Service ist immer nett, ich komme regelmässig <span class=zus>hierher, einfach&nbsp;super»</span>">«Simply incredible, service is always nice, I come here <span class=zus>regularly, simply&nbsp;great»</span></blockquote><figcaption>Matej Chese · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote>«Richtig guter Burger. …&nbsp;Ich werde sicher einmal im <span class=zus>Monat hier&nbsp;essen!»</span></blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
+        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote><span class=sz>«Wow, die Burger sind sehr gut!</span> <span class=sz>Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</span></blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote><span class=sz>«Unschlagbares Preisleistungsverhältnis.</span> <span class=sz>Sehr nette Männer!</span> <span class=sz>Vielen Dank fürs leckere Essen <span class=zus>und die&nbsp;Freundlichkeit»</span></span></blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en" data-de="<span class=sz>«Das sind ECHTE Burger, kein Fast-Food-Kram.</span> <span class=sz>Absolut köstlich.</span> <span class=sz>… Die Preise sind auch sehr fair!</span> <span class=sz>Sehr zu&nbsp;empfehlen!»</span>"><span class=sz>«These are REAL burgers, none of that fast food stuff.</span> <span class=sz>Absolutely delicious.</span> <span class=sz>… Prices are very reasonable as well!</span> <span class=sz>Highly&nbsp;recommend!»</span></blockquote><figcaption>Liza Leone · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en" data-de="«Einfach unglaublich, der Service ist immer nett, ich komme regelmässig <span class=zus>hierher, einfach&nbsp;super»</span>">«Simply incredible, service is always nice, I come here <span class=zus>regularly, simply&nbsp;great»</span></blockquote><figcaption>Matej Chese · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote><span class=sz>«Richtig guter Burger.</span> <span class=sz>…&nbsp;Ich werde sicher einmal im <span class=zus>Monat hier&nbsp;essen!»</span></span></blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
         <div class="sv-pfeile"><button type="button" class="sv-pfeil" data-r="-1" aria-label="Zurück">‹</button><button type="button" class="sv-pfeil" data-r="1" aria-label="Weiter">›</button></div>
       </div>
 <!-- /IDEE 4 -->
@@ -1009,7 +1036,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     <div class="rv">
       <div class="kicker" style="color:#C93523">Zum Ausprobieren</div>
       <h2 id="bauTitel">Bauen&nbsp;Sie Ihren&nbsp;Burger</h2>
-      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. Nochmals tippen, und sie kommt weg. Gefällt er Ihnen? Legen Sie ihn auf&nbsp;die&nbsp;Abholliste.</p>
+      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. <span class=sa>Nochmals tippen, und</span> sie kommt weg. <span class=sa>Gefällt er Ihnen?</span> <span class=sa>Legen Sie ihn</span> auf&nbsp;die&nbsp;Abholliste.</p>
       <div class="zutaten" id="zutaten"></div>
       <div class="bau-zeile">
         <span class="bau-liste" id="bauListe">Ihr Burger: Brot&nbsp;· Käse&nbsp;· Rösti&nbsp;· Fleisch&nbsp;· Brot</span>
@@ -1040,7 +1067,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     </svg>
     <div class="rv">
       <h2 id="pommesTitel">Knusprige Pommes</h2>
-      <p>In den Google-Bewertungen steht es immer wieder: Die Pommes sind knusprig. Dazu ein Burger, zum Zmittag oder zum&nbsp;Znacht.</p>
+      <p>In den Google-Bewertungen steht es immer wieder: Die Pommes sind knusprig. <span class=sa>Dazu ein Burger,</span> zum Zmittag oder zum&nbsp;Znacht.</p>
       <div class="dazu">
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="pommes">+ Pommes</button><button class="dazu-minus" type="button" hidden data-art="pommes" aria-label="Pommes: eins weniger">−</button></span>
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="ketchup">+ Ketchup</button><button class="dazu-minus" type="button" hidden data-art="ketchup" aria-label="Ketchup: eins weniger">−</button></span>
@@ -1273,7 +1300,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
   box.insertBefore(pm.querySelector(".tuete"),box.firstChild);
   box.insertAdjacentHTML("afterbegin",$("#unterlageV2").innerHTML);
   $("#bauTitel").innerHTML="Ihr&nbsp;Burger, Ihre&nbsp;Zutaten";
-  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. Ihr Burger kommt danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
+  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. <span class=sa>Ihr Burger kommt</span> danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
 })();
 </script>
 <script>
@@ -2432,7 +2459,13 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 /* Antwort auf die Beruehrung nur mit den Klassen des Tipp-Skripts, am Rechner aendert sich nichts */
 /* 24.12 Julia (Samsung): Text waechst beim Beruehren nicht, er antwortet mit Farbe. Stichwort und Uhrzeit haben ihre Farbe schon von der Maus (das Tipp-Skript uebernimmt sie);
    die Note hat im ersten Look keine, sie bekommt beim Beruehren die Farbe der Sterne */
-html[data-look="papier"].jr-finger body .note.jr-beruehrt .zahl{color:#C4700F}</style>
+html[data-look="papier"].jr-finger body .note.jr-beruehrt .zahl{color:#C4700F}html.jr-finger body .btn.jr-beruehrt,html.jr-finger body .zutat.jr-beruehrt,html.jr-finger body .plus.jr-beruehrt,html.jr-finger body .gericht.live.jr-beruehrt{transform:none}
+html.jr-finger body .gericht.live.jr-beruehrt{box-shadow:none}
+html.jr-finger body .btn.jr-beruehrt{box-shadow:0 5px 0 var(--grill),0 0 0 5px rgba(var(--senf-hell-rgb),.45)}
+html.jr-finger body .info .btn.jr-beruehrt{box-shadow:0 5px 0 #000,0 0 0 5px rgba(var(--senf-hell-rgb),.35)}
+html.jr-finger body .tal-knoepfe .btn.jr-beruehrt{box-shadow:0 4px 0 #000,0 0 0 5px rgba(var(--senf-hell-rgb),.35)}
+html.jr-finger body .leiste .btn.jr-beruehrt{box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.45)}
+</style>
 <script id="tippen-v4-23-12">
 /* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
